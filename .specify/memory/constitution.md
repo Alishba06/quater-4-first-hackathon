@@ -1,55 +1,72 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report:
+Version change: N/A (initial constitution) → 1.0.0
+Added sections: Core Principles (6), Constraints, Success Criteria, Style Guidelines
+Modified principles: N/A
+Removed sections: N/A
+Templates requiring updates:
+  - .specify/templates/plan-template.md ✅ updated
+  - .specify/templates/spec-template.md ✅ updated
+  - .specify/templates/tasks-template.md ✅ updated
+  - .specify/templates/commands/*.md ⚠ pending
+  - README.md ⚠ pending
+Follow-up TODOs: None
+-->
+
+# Physical AI & Humanoid Robotics Book Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Accuracy
+All AI and robotics concepts, algorithms, and practical examples must be factually correct and sourced from reliable references such as peer-reviewed papers, official robotics documentation, and authoritative textbooks. Content must be verified against authoritative sources before publication.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Clarity
+Content must be accessible to readers with a technical background in AI, robotics, and software development. Technical explanations should be precise, structured, and easy to follow with clear step-by-step guidance for complex topics.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Consistency
+Maintain uniform terminology, formatting, style, and code conventions throughout the book. Include consistent units, symbols, and naming for robotics and AI concepts. All chapters must follow the same structural pattern and style guide.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Reproducibility
+All code examples, robotics simulations, and experiments must be executable and verifiable. Readers should be able to reproduce results without errors. Code must include proper comments, dependencies, and environmental setup instructions.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Educational Rigor
+Chapters must teach concepts clearly, illustrate them with examples, diagrams, or simulations, and guide readers through practical exercises. Content must facilitate deep understanding and practical application of concepts.
 
-### [PRINCIPLE_6_NAME]
+### VI. Engagement
+Writing style should engage the reader, motivate learning, and provide context for real-world applications of Physical AI and Humanoid Robotics. Content should encourage hands-on learning and include practical examples liberally.
 
+## Constraints
+- Word Count: Each chapter 1,500–3,000 words; full book 15,000–25,000 words
+- File Format: Markdown (.md) compatible with Docusaurus; each chapter placed inside `docs/` directory
+- Structure: Each chapter should include introduction, main content sections, code examples, diagrams, exercises, and conclusion. Sidebars and links must follow Docusaurus conventions
+- Deployment: The book must compile correctly in Docusaurus and deploy on GitHub Pages without errors
+- Accessibility: Include alt text for images, readable formatting for code blocks, and clear labeling for diagrams
+- Version Control: Maintain a clean Git history with descriptive commit messages
 
-[PRINCIPLE__DESCRIPTION]
+## Success Criteria
+- All concepts, definitions, and code examples verified and supported by authoritative sources
+- Code and simulations execute correctly and reproduce expected results
+- Book builds successfully in Docusaurus and renders correctly on GitHub Pages
+- Citations are properly formatted, traceable, and meet APA standards
+- Zero plagiarism detected across all chapters
+- Peer or AI verification confirms clarity, accuracy, and educational value
+- Readers can understand and implement Physical AI and Humanoid Robotics concepts independently
+- Professional quality in writing, examples, diagrams, and structure
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
-
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
-
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
-
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+## Style Guidelines
+- Professional but approachable: Educate without overwhelming the reader
+- Step-by-step explanations: Break down complex AI and robotics topics into smaller, digestible pieces
+- Use examples liberally: Every key concept should have practical examples, code snippets, or simulations
+- Avoid filler: Every sentence should provide value; unnecessary repetition is discouraged
+- Encourage hands-on learning: Include exercises, practice points, and tips to engage readers actively
+- Sources: Minimum 50% from peer-reviewed research articles, robotics journals, official AI or robotics documentation, or authoritative textbooks
+- Citation Format: APA style for all citations; inline citations in Markdown and a reference section at the end of each chapter
+- Originality: 0% plagiarism; content must be uniquely written, paraphrased, or generated based on reliable references
+- Readability: Target Flesch-Kincaid grade level 10-12; avoid unnecessary jargon without explanation
+- Code & Simulation Quality: All code must follow best practices, be commented for clarity, and run correctly in the specified environment (Python, ROS, Gazebo, or other robotics simulators as applicable)
+- Visuals & Diagrams: Include clear diagrams, figures, or simulation snapshots to illustrate robotics concepts, AI architectures, and workflows
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
+This constitution governs all aspects of the Physical AI & Humanoid Robotics book development. All contributions must comply with these principles, constraints, and standards. Amendments to this constitution require documentation of changes, approval from project maintainers, and a migration plan for existing content if necessary. All pull requests and reviews must verify compliance with these principles.
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
-
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2025-12-09 | **Last Amended**: 2025-12-09
