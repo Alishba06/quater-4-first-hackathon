@@ -1,0 +1,250 @@
+# API Contract: Book Interactive Elements
+
+## Overview
+
+This document specifies the API contracts for interactive elements within the Physical AI & Humanoid Robotics book. These APIs enable hands-on exercises, code validation, and simulation controls as students progress through the content.
+
+## Base URL
+```
+https://api.physicalai-book.com/v1
+```
+
+## Authentication
+
+All API endpoints require authentication using API keys. Include your student API key in the request header:
+
+```
+Authorization: Bearer YOUR_API_KEY
+```
+
+## Endpoints
+
+### 1. Code Validation Service
+
+#### Validate Code Example
+- **Endpoint**: `POST /validate/code`
+- **Description**: Validates student code against a specific book example
+- **Request**:
+
+```json
+{
+  "userId": "string",
+  "exampleId": "string",
+  "code": "string",
+  "language": "python|c++|bash",
+  "expectedBehavior": "string"
+}
+```
+
+- **Response**:
+
+```json
+{
+  "validationId": "string",
+  "status": "pending|success|failure",
+  "feedback": "string",
+  "suggestions": ["string"],
+  "score": "number",
+  "timestamp": "datetime"
+}
+```
+
+#### Example
+```bash
+curl -X POST "https://api.physicalai-book.com/v1/validate/code" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "userId": "student123",
+    "exampleId": "ros2-publisher-001",
+    "code": "import rclpy\nfrom std_msgs.msg import String\n\n# ROS 2 publisher code here",
+    "language": "python",
+    "expectedBehavior": "Publish messages to topic /chatter"
+  }'
+```
+
+### 2. Simulation Control Service
+
+#### Start Simulation
+- **Endpoint**: `POST /simulation/start`
+- **Description**: Starts a specific simulation environment for hands-on exercises
+- **Request**:
+
+```json
+{
+  "userId": "string",
+  "moduleId": "string",
+  "chapterId": "string",
+  "simulationConfig": "string",
+  "duration": "number"
+}
+```
+
+- **Response**:
+
+```json
+{
+  "simulationId": "string",
+  "status": "init|running|completed",
+  "connectionInfo": {
+    "gazeboPort": "number",
+    "rosbridgePort": "number",
+    "webInterface": "string"
+  },
+  "timestamp": "datetime"
+}
+```
+
+#### Stop Simulation
+- **Endpoint**: `POST /simulation/stop`
+- **Description**: Stops the specified simulation
+- **Request**:
+
+```json
+{
+  "simulationId": "string",
+  "userId": "string"
+}
+```
+
+- **Response**:
+
+```json
+{
+  "simulationId": "string",
+  "status": "stopped|error",
+  "message": "string"
+}
+```
+
+### 3. Progress Tracking Service
+
+#### Update Chapter Progress
+- **Endpoint**: `PUT /progress/chapter`
+- **Description**: Updates the student's progress for a specific chapter
+- **Request**:
+
+```json
+{
+  "userId": "string",
+  "chapterId": "string",
+  "completedSections": ["string"],
+  "completedExercises": ["string"],
+  "score": "number",
+  "timeSpent": "number"
+}
+```
+
+- **Response**:
+
+```json
+{
+  "chapterId": "string",
+  "status": "updated|error",
+  "nextChapters": ["string"],
+  "recommendations": ["string"]
+}
+```
+
+#### Get Student Progress
+- **Endpoint**: `GET /progress/student/{userId}`
+- **Description**: Retrieves the overall progress for a student
+- **Response**:
+
+```json
+{
+  "userId": "string",
+  "overallProgress": "number",
+  "completedChapters": ["string"],
+  "currentModule": "string",
+  "timeSpent": "number",
+  "certificates": ["string"]
+}
+```
+
+### 4. Hardware Interface Service
+
+#### Connect to Physical Robot (Simulation Mode)
+- **Endpoint**: `POST /robot/connect`
+- **Description**: Connects to a physical or simulated robot for direct control
+- **Request**:
+
+```json
+{
+  "userId": "string",
+  "robotId": "string",
+  "moduleId": "string",
+  "connectionType": "physical|simulation"
+}
+```
+
+- **Response**:
+
+```json
+{
+  "connectionId": "string",
+  "robotId": "string",
+  "status": "connected|error",
+  "rosBridgeEndpoint": "string",
+  "supportedActions": ["string"]
+}
+```
+
+#### Send Command to Robot
+- **Endpoint**: `POST /robot/command`
+- **Description**: Sends a command to the connected robot
+- **Request**:
+
+```json
+{
+  "connectionId": "string",
+  "command": {
+    "action": "move|grip|speak|navigate",
+    "parameters": {}
+  }
+}
+```
+
+- **Response**:
+
+```json
+{
+  "commandId": "string",
+  "status": "pending|success|failure",
+  "executionTime": "number"
+}
+```
+
+## Error Handling
+
+All API endpoints follow standard HTTP status codes:
+
+- `200`: Success
+- `201`: Resource created
+- `400`: Bad request (invalid input)
+- `401`: Unauthorized
+- `403`: Forbidden
+- `404`: Resource not found
+- `500`: Internal server error
+
+Error response format:
+```json
+{
+  "error": {
+    "code": "string",
+    "message": "string",
+    "details": "object"
+  }
+}
+```
+
+## Rate Limiting
+
+All endpoints are rate-limited to 100 requests per minute per API key.
+
+## Validation Rules
+
+1. All requests must include a valid API key
+2. All timestamps are in ISO 8601 format
+3. All numeric values must be within specified ranges
+4. All string values must conform to length limits

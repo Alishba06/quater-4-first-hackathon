@@ -1,0 +1,8 @@
+node_modules/
+dist/
+build/
+.cache/
+.docusaurus/
+.git/
+*.log
+.env*

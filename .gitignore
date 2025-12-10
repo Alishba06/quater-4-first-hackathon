@@ -1,0 +1,98 @@
+# Docusaurus / Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnp/
+.pnp.js
+.next/
+.nuxt/
+dist/
+build/
+.nyc_output
+
+# Docusaurus specific
+.cache/
+.docusaurus/
+.generated/
+website/static/css/main.css.map
+.babelrc.json
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+pip-log.txt
+pip-delete-this-directory.txt
+.tox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.log
+.pytest_cache/
+.pydevproject
+.eggs/
+eggs/
+parts/
+var/
+sdist/
+develop-eggs/
+.installed.cfg
+.Python
+.install-log
+lib/
+lib64/
+pypy-*
+dist-packages/
+*.egg-info/
+.eggs/
+lib/
+lib64/
+dist-packages/
+.sconsign.dblite
+._*
+.project
+.pydevproject
+.vscode/settings.json
+.nfs*
+.pth
+
+# ROS 2
+*.log
+*.log.*
+
+# Environment variables
+.env*
+!.env.example
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Coverage
+coverage/
+!/coverage/lcov-report/
+*.lcov
+
+# Temporary files
+*.tmp
+*.temp
+.DS_Store?
